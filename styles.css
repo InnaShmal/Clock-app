@@ -57,7 +57,6 @@ body {
 
 .container {
     width: 100%;
-    max-width: 1110px;
     display: flex;
     flex-direction: column;
     justify-content: space-around;
@@ -259,6 +258,7 @@ body {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        gap: 364px;
         flex: 1;
         padding: 64px;
         align-self: normal;
@@ -284,6 +284,11 @@ body {
     }
 
     .clock-section {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: flex-start;
+        height: 100%;
         max-width: 575px;
     }
 
@@ -298,6 +303,7 @@ body {
 
 @media (max-width: 376px) {
     .container {
+        gap: 147px;
         padding: 32px 16px;
     }
 
@@ -306,9 +312,6 @@ body {
         line-height: 73%;
     }
 
-    .toggle-btn {
-        margin-top: 64px;
-    }
 
     #location {
         font-size: 15px;
@@ -327,7 +330,6 @@ body {
         font-size: 10px;
         line-height: 150%;
         letter-spacing: 2px;
-        font-weight: lighter;
     }
 
     .info-group .value {
