@@ -1,0 +1,350 @@
+:root {
+    --background: url('./starter-code/assets/desktop/bg-image-daytime.jpg');
+    --expand-background: rgba(255, 255, 255, 0.75);
+    --expand-colour: black;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-image: var(--background);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: white;
+    font-family: 'Inter', sans-serif;
+}
+
+#overlay {
+    position: fixed;
+    height: 100%;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 0;
+}
+
+#screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    min-height: 100%;
+}
+
+.greeting-text::after {
+    content: ", it's currently";
+}
+
+.container {
+    width: 100%;
+    max-width: 1110px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    flex: 1;
+    padding: 0px 165px;
+    align-self: normal;
+}
+
+#quote-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 18px;
+    color: white;
+    max-width: 574px;
+    position: relative;
+}
+
+#quote-section.hidden {
+    display: none;
+}
+
+.quote-text {
+    margin: 0;
+    font-weight: lighter;
+    font-size: 18px;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+}
+
+.author-text {
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 150%;
+}
+
+.quote-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.quote-text-block {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.refresh-btn {
+    width: 18px;
+    height: 18px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s;
+    margin-left: 16px;
+    flex-shrink: 0;
+    margin-top: 6px;
+}
+
+.refresh-btn:hover {
+    transform: rotate(90deg);
+}
+
+.greeting {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 22px;
+}
+
+.greeting-text {
+    text-transform: uppercase;
+    font-size: 20px;
+    letter-spacing: 4px;
+    line-height: 110%;
+}
+
+.time {
+    font-size: 200px;
+    line-height: 73%;
+    letter-spacing: -5px;
+    padding: 40px 0px;
+}
+
+.time-info {
+    display: flex;
+    align-items: first baseline;
+    width: 100%;
+    max-width: 575px;
+}
+
+.timezone {
+    font-size: 5vh;
+    font-weight: lighter;
+    line-height: 73%;
+}
+
+#location {
+    text-transform: uppercase;
+    font-size: 24px;
+    display: flex;
+    justify-content: space-between;
+    letter-spacing: 4.8px;
+    line-height: 110%;
+}
+
+.clock-section {
+    position: relative;
+}
+
+.toggle-label {
+    color: #000000;
+}
+
+.grey-circle {
+    background-color: #303030;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.toggle-btn {
+    height: 56px;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: #ffffff;
+    color: #000000;
+    border: none;
+    border-radius: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    letter-spacing: 5px;
+    justify-content: flex-end;
+    padding-right: 8px;
+    padding-left: 20px;
+    font-weight: bold;
+}
+
+.expand-section {
+    box-sizing: border-box;
+    width: 100%;
+    height: 50%;
+    background-color: var(--expand-background);
+    padding: 80px 165px 68px 165px;
+    display: grid;
+    grid-template-columns: 1fr 3px 1fr;
+    row-gap: 32px;
+    column-gap: 80px;
+    align-items: center;
+    margin-top: auto;
+    position: relative;
+}
+
+.expand-section.hidden {
+    display: none;
+}
+
+.expand-section > div {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.divider {
+    width: 1px;
+    height: 100%;
+    background-color: var(--expand-colour);
+}
+
+.info-group .label {
+    font-size: 15px;
+    letter-spacing: 3px;
+    line-height: 150%;
+    color: var(--expand-colour);
+    white-space: nowrap;
+}
+
+.info-group .value {
+    font-size: 56px;
+    font-weight: bold;
+    line-height: 120%;
+    color: var(--expand-colour);
+}
+
+@media (max-width: 768px) {
+    .container {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        flex: 1;
+        padding: 64px;
+        align-self: normal;
+    }
+    .toggle-btn {
+        position: unset;
+        margin-top: 80px;
+    }
+
+    .expand-section {
+        grid-template-columns: 1fr 3px 1fr;
+        padding: 112px 64px 112px 64px;
+    }
+
+    .divider {
+        visibility: hidden;
+    }
+
+    .info-group,
+    .expand-section > div {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .clock-section {
+        max-width: 575px;
+    }
+
+    .timezone {
+        font-size: 24px;
+    }
+
+    .time-info {
+        width: 100%;
+    }
+}
+
+@media (max-width: 376px) {
+    .container {
+        padding: 32px 16px;
+    }
+
+    .time {
+        font-size: 100px;
+        line-height: 73%;
+    }
+
+    .toggle-btn {
+        margin-top: 64px;
+    }
+
+    #location {
+        font-size: 15px;
+        font-weight: bold;
+        line-height: 110%;
+        letter-spacing: 3px;
+    }
+
+    .expand-section {
+        display: flex;
+        flex-direction: column;
+        padding: 48px 16px;
+    }
+
+    .info-group .label {
+        font-size: 10px;
+        line-height: 150%;
+        letter-spacing: 2px;
+        font-weight: lighter;
+    }
+
+    .info-group .value {
+        font-size: 20px;
+        line-height: 120%;
+        font-weight: bold;
+    }
+
+    .info-group {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .divider {
+        display: none !important;
+    }
+
+    .greeting-text::after { content: none; }
+}

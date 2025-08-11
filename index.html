@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+        <link rel="stylesheet" href="styles.css" />
+        <script src="index.js" defer></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body>
+        <div id="overlay"></div>
+        <div id="screen">
+            <main class="container">
+                <section id="quote-section">
+                    <div class="quote-wrapper">
+                        <div class="quote-text-block">
+                            <p class="quote-text">“Quote”</p>
+                            <p class="author-text">Author</p>
+                        </div>
+                        <button class="refresh-btn">
+                            <img
+                                src="./starter-code/assets/desktop/icon-refresh.svg"
+                                alt="Refresh quote"
+                            />
+                        </button>
+                    </div>
+                </section>
+
+                <section class="clock-section">
+                    <div class="greeting">
+                        <img
+                            src="./starter-code/assets/desktop/icon-sun.svg"
+                            alt="Icon"
+                            class="icon-sun"
+                        />
+                        <p class="greeting-text">Loading...</p>
+                    </div>
+
+                    <div class="time-info">
+                        <h1 class="time">--:--</h1>
+                        <p class="timezone">---</p>
+                    </div>
+                    <div id="location">
+                        <button id="findMe">FIND ME</button>
+                        <p>location</p>
+                    </div>
+                    <button id="toggle-info" class="toggle-btn">
+                        <span class="toggle-label">MORE</span>
+                        <div class="grey-circle">
+                            <img
+                                src="./starter-code/assets/desktop/icon-arrow-down.svg"
+                                alt="Expand"
+                            />
+                        </div>
+                    </button>
+                </section>
+            </main>
+            <section class="expand-section hidden">
+                <div>
+                    <div class="info-group">
+                        <p class="label">CURRENT TIMEZONE</p>
+                        <p class="value" id="expanded-timezone">
+                            Europe/London
+                        </p>
+                    </div>
+                    <div class="info-group">
+                        <p class="label">DAY OF THE YEAR</p>
+                        <p class="value" id="dayOfTheYear">295</p>
+                    </div>
+                </div>
+                <div class="divider"></div>
+                <div>
+                    <div class="info-group">
+                        <p class="label">DAY OF THE WEEK</p>
+                        <p class="value" id="dayOfTheWeek">5</p>
+                    </div>
+                    <div class="info-group">
+                        <p class="label">WEEK NUMBER</p>
+                        <p class="value" id="weekNumber">42</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </body>
+</html>
